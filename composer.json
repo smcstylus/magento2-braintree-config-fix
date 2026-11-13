@@ -1,0 +1,80 @@
+{
+    "name": "smcstylus/module-braintree-config-fix",
+    "description": "SMCstylus Braintree Config Fix (Magento 2) – stops the \"locations.each is not a function\" error of PayPal Braintree on the Stores > Configuration pages of the admin: its admin script calls each() on plain lists, which only Prototype.js adds, without asking for Prototype. The module makes the script run after Prototype is loaded, without copying or changing it.",
+    "type": "magento2-module",
+    "version": "1.0.1",
+    "license": "MIT",
+    "require": {
+        "php": "~8.1.0||~8.2.0",
+        "magento/framework": "*",
+        "smcstylus/module-main-core": ">=1.27.0"
+    },
+    "suggest": {
+        "paypal/module-braintree-core": "The module it fixes (4.4.0 and later)"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "SMCstylus\\BraintreeConfigFix\\": ""
+        }
+    },
+    "authors": [
+        {
+            "name": "Mihai Calin Simion",
+            "email": "simion.mihai.calin@gmail.com",
+            "homepage": "https://smcstylus.com",
+            "role": "Lead Developer"
+        },
+        {
+            "name": "SMCstylus Dev Team",
+            "homepage": "https://www.smcstylus.com/",
+            "role": "Maintainer"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/smcstylus/magento2-braintree-config-fix/issues",
+        "source": "https://github.com/smcstylus/magento2-braintree-config-fix"
+    },
+    "homepage": "https://github.com/smcstylus/magento2-braintree-config-fix",
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "extra": {
+        "map": [
+            [
+                "*",
+                "SMCstylus/BraintreeConfigFix"
+            ]
+        ],
+        "smcstylus": {
+            "icon_class": "ri-bank-card-line",
+            "menu_group": "checkout",
+            "release_date": "2026-11-16",
+            "urls": {
+                "repository": "https://github.com/smcstylus/magento2-braintree-config-fix",
+                "docs": "https://github.com/smcstylus/magento2-braintree-config-fix#readme",
+                "changelog": "https://github.com/smcstylus/magento2-braintree-config-fix/blob/main/CHANGELOG.md"
+            },
+            "magento": {
+                "min": "2.4.6",
+                "maxTested": "2.4.6-p15"
+            },
+            "php": {
+                "min": "8.1",
+                "maxTested": "8.2"
+            },
+            "requires": [
+                "SMCstylus_MainCore>=1.27.0"
+            ],
+            "keywords": [
+                "magento2",
+                "braintree",
+                "paypal",
+                "admin",
+                "javascript",
+                "smcstylus"
+            ]
+        }
+    }
+}

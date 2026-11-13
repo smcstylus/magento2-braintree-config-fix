@@ -1,0 +1,54 @@
+Fix active,Reparație activă
+"The PayPal Braintree admin script on this store calls each() on lists without asking for Prototype, so the module loads Prototype before it.","Scriptul de admin PayPal Braintree de pe acest magazin apelează each() pe liste fără să ceară Prototype, așa că modulul încarcă Prototype înaintea lui."
+Not needed,Nu este necesar
+"The PayPal Braintree admin script on this store no longer needs Prototype loaded before it: keeping the module changes nothing, and it can be removed.",Scriptul de admin PayPal Braintree de pe acest magazin nu mai are nevoie ca Prototype să fie încărcat înaintea lui: păstrarea modulului nu schimbă nimic și poate fi scos.
+PayPal Braintree not installed,PayPal Braintree nu este instalat
+There is nothing to fix on this store; the module can be removed.,Pe acest magazin nu este nimic de reparat; modulul poate fi scos.
+On this store,Pe acest magazin
+What it does,Ce face
+No console error,Fără eroare în consolă
+"Stores > Configuration no longer shows ""locations.each is not a function"", and the Braintree settings keep hiding the PayPal options that do not apply and validating the credentials.","Stores > Configuration nu mai afișează „locations.each is not a function”, iar setările Braintree ascund din nou opțiunile PayPal care nu se aplică și validează datele de cont."
+Nothing copied,Nimic copiat
+The Braintree file is not copied or changed: the fix survives updates of PayPal Braintree and of Magento.,Fișierul Braintree nu este copiat sau modificat: reparația rezistă la actualizările PayPal Braintree și Magento.
+Admin only,Doar în admin
+Payments and the storefront are not touched.,Plățile și magazinul nu sunt atinse.
+Install,Instalare
+"Run setup:upgrade, then setup:static-content:deploy in production mode. Nothing to configure.","Rulează setup:upgrade, apoi setup:static-content:deploy în modul production. Nimic de configurat."
+Check,Verificare
+Open Stores > Configuration > Sales > Payment Methods with the browser console open: no each() error from system.js.,Deschide Stores > Configuration > Sales > Payment Methods cu consola browserului deschisă: nicio eroare each() din system.js.
+When PayPal fixes it,Când PayPal o repară
+"This page then says ""Not needed""; you can keep the module or remove it.",Această pagină va spune atunci „Nu este necesar”; poți păstra modulul sau îl poți scoate.
+Yes,Da
+No,Nu
+The problem,Problema
+"On every Stores > Configuration page, PayPal Braintree loads its admin script `PayPal_Braintree::js/system.js`. The script calls `each()` on plain lists, such as `['checkout', 'productpage', 'cart'].each(...)`. JavaScript has no `each()` on lists: the old Prototype.js library adds it, and Magento loads Prototype only when a script asks for it. The Braintree script does not ask for it.","Pe fiecare pagină Stores > Configuration, PayPal Braintree încarcă scriptul lui de admin `PayPal_Braintree::js/system.js`. Scriptul apelează `each()` pe liste simple, de exemplu `['checkout', 'productpage', 'cart'].each(...)`. JavaScript nu are `each()` pe liste: îl adaugă vechea bibliotecă Prototype.js, iar Magento încarcă Prototype doar când un script îl cere. Scriptul Braintree nu îl cere."
+"When no other script on the page has loaded Prototype yet, the browser console shows `Uncaught TypeError: locations.each is not a function` (system.js) and the rest of the Braintree script stops.","Când niciun alt script de pe pagină nu a încărcat încă Prototype, consola browserului arată `Uncaught TypeError: locations.each is not a function` (system.js) și restul scriptului Braintree se oprește."
+Payments and the checkout are not affected: the script runs only in the admin.,Plățile și checkout-ul nu sunt afectate: scriptul rulează doar în admin.
+"On the Braintree settings, the automatic hiding of PayPal options and the Validate Credentials button stop working.",În setările Braintree nu mai merg ascunderea automată a opțiunilor PayPal și butonul Validate Credentials.
+It happens only some of the time: it depends on which script the browser finishes first.,Se întâmplă doar uneori: depinde de scriptul pe care browserul îl termină primul.
+"What it fixes, by version","Ce repară, pe versiuni"
+"Checked in the `system.js` of every PayPal Braintree package. No version fixes it so far, so a Magento upgrade does not remove the error.","Verificat în `system.js` din fiecare pachet PayPal Braintree. Până acum nicio versiune nu o repară, deci un upgrade de Magento nu scoate eroarea."
+Magento,Magento
+PayPal Braintree,PayPal Braintree
+each() on lists,each() pe liste
+Affected,Afectat
+"From Magento 2.4.8 PayPal Braintree is installed on its own, not with Magento; its admin script has the same problem.","Din Magento 2.4.8, PayPal Braintree se instalează separat, nu împreună cu Magento; scriptul lui de admin are aceeași problemă."
+How the fix works,Cum funcționează reparația
+"Only on Stores > Configuration, the module swaps the `<script>` tag of the Braintree script for a small loader that asks for Prototype first and then loads the same Braintree file. The Braintree script therefore always runs after Prototype is loaded, and no other admin page is touched.","Doar în Stores > Configuration, modulul înlocuiește eticheta `<script>` a scriptului Braintree cu un mic încărcător care cere întâi Prototype și apoi încarcă același fișier Braintree. Astfel scriptul Braintree rulează mereu după ce Prototype este încărcat, iar celelalte pagini din admin nu sunt atinse."
+"The Braintree file is not copied, changed or replaced, so the fix survives updates of PayPal Braintree and of Magento. The storefront is not touched.","Fișierul Braintree nu este copiat, modificat sau înlocuit, așa că reparația rezistă la actualizările PayPal Braintree și Magento. Partea de magazin nu este atinsă."
+"The About page reads the Braintree script and says whether this store still needs the fix. When a PayPal Braintree version stops calling `each()` on lists, or asks for Prototype itself, the module is no longer needed: keeping it changes nothing, and it can be removed.","Pagina About citește scriptul Braintree și spune dacă acest magazin mai are nevoie de reparație. Când o versiune PayPal Braintree nu mai apelează `each()` pe liste sau cere singură Prototype, modulul nu mai este necesar: păstrarea lui nu schimbă nimic și poate fi scos."
+Install and check,Instalare și verificare
+Then open Stores > Configuration > Sales > Payment Methods with the browser console open: no `each is not a function` error from `system.js`.,Apoi deschide Stores > Configuration > Sales > Payment Methods cu consola browserului deschisă: nicio eroare `each is not a function` din `system.js`.
+Troubleshooting,Depanare
+Symptom,Simptom
+Cause and fix,Cauză și soluție
+The error is still in the console,Eroarea este încă în consolă
+"In production mode the admin RequireJS configuration is a deployed file: run setup:static-content:deploy for the admin area, flush the cache and reload the page without the browser cache.","În modul production, configurația RequireJS a adminului este un fișier publicat: rulează setup:static-content:deploy pentru zona admin, golește cache-ul și reîncarcă pagina fără cache-ul browserului."
+About says PayPal Braintree is not installed,About spune că PayPal Braintree nu este instalat
+SMCstylus Braintree Config Fix - About,SMCstylus Braintree Config Fix - Despre
+SMCstylus Braintree Config Fix - Help,SMCstylus Braintree Config Fix - Ajutor
+Braintree Config Fix,Braintree Config Fix
+Help,Ajutor
+About,Despre
+SMCstylus Modules,Module SMCstylus
+About Page,Pagina Despre
