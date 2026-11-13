@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * SMCstylus_BraintreeConfigFix – Admin Menu Configuration.
+ *
+ * @author    Mihai Calin Simion <simion.mihai.calin@gmail.com> | https://smcstylus.com
+ * @copyright Copyright (c) 2026 Mihai Calin Simion
+ * @license   MIT, see the LICENSE file
+ * @link      https://github.com/smcstylus/magento2-braintree-config-fix
+ *
+ *  • Braintree Config Fix (non-clickable section)
+ *      ├ Help (the manual)
+ *      └ About (what it fixes, and whether this store needs it)
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="SMCstylus_BraintreeConfigFix::section"
+             title="Braintree Config Fix"
+             module="SMCstylus_BraintreeConfigFix"
+             parent="SMCstylus_MainCore::root"
+             sortOrder="218"
+             resource="Magento_Backend::admin"/>
+        <add id="SMCstylus_BraintreeConfigFix::help"
+             title="Help"
+             module="SMCstylus_BraintreeConfigFix"
+             parent="SMCstylus_BraintreeConfigFix::section"
+             action="smcbraintreeconfigfix/help/index"
+             sortOrder="219"
+             resource="SMCstylus_BraintreeConfigFix::help"/>
+        <add id="SMCstylus_BraintreeConfigFix::about"
+             title="About"
+             module="SMCstylus_BraintreeConfigFix"
+             parent="SMCstylus_BraintreeConfigFix::section"
+             action="smcbraintreeconfigfix/about/index"
+             sortOrder="221"
+             resource="SMCstylus_BraintreeConfigFix::about"/>
+    </menu>
+</config>
