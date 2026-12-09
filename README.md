@@ -177,6 +177,7 @@ bin/magento cache:flush
 - Repository: <https://github.com/smcstylus/magento2-braintree-config-fix>
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
 - Issues: <https://github.com/smcstylus/magento2-braintree-config-fix/issues>
+- Packagist: <https://packagist.org/packages/smcstylus/module-braintree-config-fix>
 
 ## License
 
